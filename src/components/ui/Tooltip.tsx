@@ -55,7 +55,7 @@ export const Tooltip = ({ children, content, position = 'top', className }: Tool
 				createPortal(
 					<span
 						className={twMerge(
-							'pointer-events-none fixed z-50 text-nowrap rounded-lg bg-slate-800 px-3 py-1.5 text-white text-xs shadow',
+							'pointer-events-none fixed z-50 rounded-lg bg-slate-800 px-3 py-1.5 text-xs text-nowrap text-white shadow',
 							className
 						)}
 						role="tooltip"

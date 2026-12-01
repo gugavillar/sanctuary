@@ -48,7 +48,7 @@ export const Select = forwardRef(
 							</option>
 						))}
 					</select>
-					{error && <p className="ps-1 text-red-500 text-xs">{error}</p>}
+					{error && <p className="ps-1 text-xs text-red-500">{error}</p>}
 				</div>
 			</div>
 		)

@@ -33,7 +33,7 @@ export const Sidebar = ({ isAdmin }: { isAdmin: boolean }) => {
 		<div className="flex flex-col border-r border-r-gray-400 bg-gray-200 p-6">
 			<div className="flex items-center gap-2.5 pb-6">
 				<FileBox size={32} />
-				<h1 className="font-semibold text-2xl">Sanctuary</h1>
+				<h1 className="text-2xl font-semibold">Sanctuary</h1>
 			</div>
 			<div className="mt-6">
 				<div className="flex flex-col gap-2.5">

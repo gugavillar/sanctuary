@@ -162,7 +162,7 @@ export const NewDocument = () => {
 							)}
 						</div>
 					))}
-					{errors.tags?.root?.message && <p className="text-red-500 text-xs">{errors.tags?.root?.message}</p>}
+					{errors.tags?.root?.message && <p className="text-xs text-red-500">{errors.tags?.root?.message}</p>}
 					<FileInput
 						control={control}
 						error={errors.file?.message as string}
