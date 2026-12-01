@@ -340,7 +340,7 @@ declare module '@tanstack/react-router' {
     '/(admin)/_layout': {
       id: '/(admin)/_layout'
       path: ''
-      fullPath: ''
+      fullPath: '/'
       preLoaderRoute: typeof adminLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }

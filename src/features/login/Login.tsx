@@ -44,7 +44,7 @@ export const Login = () => {
 			name="login"
 			onSubmit={handleSubmit(onSubmit)}
 		>
-			<h1 className="font-bold text-2xl lg:text-3xl">Acesse sua conta</h1>
+			<h1 className="text-2xl font-bold lg:text-3xl">Acesse sua conta</h1>
 			<Input
 				label="Email"
 				placeholder="email@example.com"

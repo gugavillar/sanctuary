@@ -9,7 +9,7 @@ import { generateGraphData, generateGraphLabels, HEADER_LABELS, MAPPED_CARDS } f
 const DashboardCard = ({ count, icon, title }: { icon: ReactNode; title: string; count: number }) => {
 	return (
 		<div className="grow rounded-xl border bg-gray-100 p-6 shadow-2xl">
-			<h3 className="inline-flex items-center gap-2 font-bold text-xl">
+			<h3 className="inline-flex items-center gap-2 text-xl font-bold">
 				{icon} {count}
 			</h3>
 			<p>{title}</p>
