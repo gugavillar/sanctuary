@@ -1,11 +1,12 @@
 import { useNavigate } from '@tanstack/react-router'
-import { ChevronLeft, PlusCircle, Trash2 } from 'lucide-react'
+import { PlusCircle, Trash2 } from 'lucide-react'
 import { type ChangeEvent, useState } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { twMerge } from 'tailwind-merge'
 
 import { Button, FileInput, Input, MaskedInput, Select } from '#/components/forms'
+import { HeaderPage } from '#/components/ui'
 import { useSuspenseQuery } from '#/lib/query-client'
 import { useCreateDocument } from '#/services/documents/hooks/useCreateDocument'
 import { documentCategoryQuery } from '#/services/documents/hooks/useGetCategories'
@@ -85,17 +86,11 @@ export const NewDocument = () => {
 
 	return (
 		<>
-			<div className="flex items-center gap-3">
-				<Button className="text-gray-500 shadow-none" onClick={handleBack}>
-					<ChevronLeft />
-					<span>Voltar</span>
-				</Button>
-				<h1 className="text-3xl">Novo documento</h1>
-			</div>
-			<div className="grid h-full grid-cols-2 gap-6">
+			<HeaderPage handleBack={handleBack} title="Novo documento" />
+			<div className="grid h-full grid-cols-1 gap-6 lg:grid-cols-2">
 				<form className="flex flex-col gap-6" name="new-document" onSubmit={handleSubmit(onSubmit)}>
 					<Input label="Título" placeholder="Título" {...register('title')} error={errors.title?.message} />
-					<div className="flex gap-6">
+					<div className="flex gap-6 max-sm:flex-col">
 						<Select
 							label="Categoria"
 							options={documentCategories}
@@ -111,7 +106,7 @@ export const NewDocument = () => {
 							error={errors.typeId?.message}
 						/>
 					</div>
-					<div className="flex gap-6">
+					<div className="flex gap-6 max-sm:flex-col">
 						<MaskedInput
 							format="##/##/####"
 							label="Data"
@@ -172,7 +167,7 @@ export const NewDocument = () => {
 						watch={watch}
 					/>
 					<Button
-						className="w-50 self-end bg-emerald-600 text-white hover:bg-emerald-500"
+						className="w-full self-end bg-emerald-600 text-white hover:bg-emerald-500 md:w-50"
 						disabled={!isDirty || !isValid}
 						isLoading={isPending}
 						type="submit"

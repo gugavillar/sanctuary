@@ -8,7 +8,7 @@ import { generateGraphData, generateGraphLabels, HEADER_LABELS, MAPPED_CARDS } f
 
 const DashboardCard = ({ count, icon, title }: { icon: ReactNode; title: string; count: number }) => {
 	return (
-		<div className="grow rounded-xl border bg-gray-100 p-6 shadow-2xl">
+		<div className="min-w-32 flex-1 rounded-xl border bg-gray-100 p-6 shadow-2xl">
 			<h3 className="inline-flex items-center gap-2 text-xl font-bold">
 				{icon} {count}
 			</h3>
@@ -24,7 +24,7 @@ export const Dashboard = () => {
 		<div className="flex flex-col gap-8">
 			<div className="flex flex-col gap-6">
 				<h2 className="text-2xl">Visão geral dos documentos</h2>
-				<div className="flex gap-6">
+				<div className="flex gap-6 overflow-x-scroll">
 					{Object.entries(MAPPED_CARDS).map(([key, value]) => (
 						<DashboardCard
 							count={rest?.[key as keyof typeof dashboard] ?? 0}
@@ -35,7 +35,7 @@ export const Dashboard = () => {
 					))}
 				</div>
 			</div>
-			<div className="flex flex-col gap-6 rounded-xl border bg-gray-100 p-6 shadow-2xl">
+			<div className="hidden flex-col gap-6 rounded-xl border bg-gray-100 p-6 shadow-2xl md:flex">
 				<h2 className="text-2xl">Adicionados recentemente</h2>
 				<Table bodyData={recentDocuments} headerLabels={HEADER_LABELS} isLoading={isLoading} />
 			</div>

@@ -83,15 +83,15 @@ export const Users = () => {
 
 	return (
 		<div className="flex flex-col gap-8">
-			<div className="flex items-end justify-between gap-6">
+			<div className="flex flex-col items-end justify-between gap-6 md:flex-row">
 				<Input
-					className="max-w-3xl"
+					className="w-full"
 					label="Buscar"
 					onChange={(e) => setSearch(e.target.value)}
 					placeholder="Encontre um usuário"
 					value={search}
 				/>
-				<Button className="w-sm bg-emerald-600 text-white hover:bg-emerald-500" onClick={handleAddUser}>
+				<Button className="w-full bg-emerald-600 text-white hover:bg-emerald-500 md:w-sm" onClick={handleAddUser}>
 					<PlusCircleIcon />
 					<span>Adicionar usuário</span>
 				</Button>
