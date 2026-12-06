@@ -1,4 +1,5 @@
 export * from './BarChart'
+export * from './HeaderPage'
 export * from './Pagination'
 export * from './Sidebar'
 export * from './Spinner'

@@ -1,10 +1,10 @@
 import { useNavigate } from '@tanstack/react-router'
 import { isAxiosError } from 'axios'
-import { ChevronLeft } from 'lucide-react'
 import { useForm, useWatch } from 'react-hook-form'
 import { toast } from 'react-toastify'
 
 import { Button, Input, Select } from '#/components/forms'
+import { HeaderPage } from '#/components/ui'
 import { PERMISSION_LEVEL_OPTIONS, ROLE_OPTIONS } from '#/constants'
 import { useSuspenseQuery } from '#/lib/query-client'
 import { documentCategoryQuery } from '#/services/documents/hooks/useGetCategories'
@@ -64,13 +64,7 @@ export const NewUser = () => {
 
 	return (
 		<>
-			<div className="flex items-center gap-3">
-				<Button className="text-gray-500 shadow-none" onClick={handleBack}>
-					<ChevronLeft />
-					<span>Voltar</span>
-				</Button>
-				<h1 className="text-3xl">Novo usuário</h1>
-			</div>
+			<HeaderPage handleBack={handleBack} title="Novo usuário" />
 			<form className="flex max-w-md flex-col gap-6" onSubmit={handleSubmit(onSubmit)}>
 				<Input {...register('name')} error={errors.name?.message} label="Nome" placeholder="Nome" />
 				<Input {...register('email')} error={errors.email?.message} label="Email" placeholder="email@example.com" />

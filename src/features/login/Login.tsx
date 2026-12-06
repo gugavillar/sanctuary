@@ -40,7 +40,7 @@ export const Login = () => {
 
 	return (
 		<form
-			className="mx-auto flex w-120 flex-col items-center justify-center gap-6"
+			className="mx-auto flex max-w-120 w-full flex-col items-center justify-center gap-6"
 			name="login"
 			onSubmit={handleSubmit(onSubmit)}
 		>

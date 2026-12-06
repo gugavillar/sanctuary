@@ -32,7 +32,7 @@ function AdminLayout() {
 	const { session } = Route.useRouteContext()
 
 	return (
-		<div className="grid h-dvh grid-cols-[14rem_1fr]">
+		<div className="h-dvh lg:grid lg:grid-cols-[14rem_1fr]">
 			<Sidebar isAdmin={session.user.role === 'ADMIN'} />
 			<div className="flex flex-col overflow-y-auto p-6">
 				<Outlet />
