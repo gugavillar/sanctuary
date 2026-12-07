@@ -3,16 +3,10 @@ import { ToastContainer } from 'react-toastify'
 
 import type { QueryClient } from '#/lib/query-client'
 
-import appCss from '../styles.css?url'
+import '../styles.css'
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
 	head: () => ({
-		links: [
-			{
-				href: appCss,
-				rel: 'stylesheet',
-			},
-		],
 		meta: [
 			{
 				charSet: 'utf-8',
