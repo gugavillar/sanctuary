@@ -10,12 +10,12 @@ const config = defineConfig({
 		devtools(),
 		nitro({ rollupConfig: { external: [/^@sentry\//] } }),
 		tailwindcss(),
-    tanstackStart({
-      server: {
-        build: {
-          inlineCss: true
-        }
-      }
+		tanstackStart({
+			server: {
+				build: {
+					inlineCss: true,
+				},
+			},
 		}),
 		viteReact(),
 	],
