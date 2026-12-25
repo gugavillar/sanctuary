@@ -20,6 +20,7 @@ export const ChangePassword = () => {
 	} = useForm<ChangePasswordSchema>({
 		defaultValues: {
 			confirmPassword: '',
+			currentPassword: '',
 			newPassword: '',
 		},
 		mode: 'onChange',
@@ -29,6 +30,7 @@ export const ChangePassword = () => {
 	const onSubmit = async (data: ChangePasswordSchema) => {
 		await updatePassword(
 			{
+				currentPassword: data.currentPassword,
 				newPassword: data.newPassword,
 			},
 			{
@@ -52,6 +54,13 @@ export const ChangePassword = () => {
 			onSubmit={handleSubmit(onSubmit)}
 		>
 			<h1 className="text-2xl font-bold lg:text-3xl">Altere a sua senha</h1>
+			<Input
+				label="Senha atual"
+				placeholder="********"
+				type="password"
+				{...register('currentPassword')}
+				error={errors.currentPassword?.message}
+			/>
 			<Input
 				label="Nova senha"
 				placeholder="********"

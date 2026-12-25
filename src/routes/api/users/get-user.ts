@@ -1,8 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { getRequestHeaders } from '@tanstack/react-start/server'
 
 import { prisma } from '#/db'
-import { auth } from '#/lib/auth'
+import { requireSession } from '#/lib/require-session'
 
 export const Route = createFileRoute('/api/users/get-user')({
 	server: {
@@ -10,7 +9,7 @@ export const Route = createFileRoute('/api/users/get-user')({
 			GET: async ({ request }) => {
 				const userId = new URL(request.url).searchParams.get('userId') || ''
 
-				const session = await auth.api.getSession({ headers: getRequestHeaders() })
+				const session = await requireSession()
 
 				if (session?.user?.role !== 'ADMIN') {
 					return Response.json({ error: 'Unauthorized' }, { status: 401 })

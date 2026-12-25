@@ -53,8 +53,11 @@ export const NewUser = () => {
 					}
 					toast.error('Falha ao criar usuário')
 				},
-				onSuccess: () => {
-					toast.success('Usuário criado com sucesso')
+				onSuccess: (data) => {
+					toast.success(`Usuário criado. Senha temporária: ${data.password}`, {
+						autoClose: false,
+						closeOnClick: false,
+					})
 					reset()
 					handleBack()
 				},

@@ -9,6 +9,7 @@ const changePasswordSchema = z
 			.refine((value) => value.length >= 8, {
 				error: 'Senha deve ter no mínimo 8 caracteres',
 			}),
+		currentPassword: z.string({ error: 'Campo obrigatório' }).min(1, 'Campo obrigatório'),
 		newPassword: z
 			.string({ error: 'Campo obrigatório' })
 			.refine((value) => !!value?.length, { error: 'Campo obrigatório' })

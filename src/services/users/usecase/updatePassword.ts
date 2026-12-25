@@ -1,6 +1,7 @@
 import { api } from '#/services/api'
 
 export type UpdatePasswordParams = {
+	currentPassword: string
 	newPassword: string
 }
 

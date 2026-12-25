@@ -1,10 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { getRequestHeaders } from '@tanstack/react-start/server'
 
 import { LIMIT_PER_PAGE } from '#/constants'
 import { prisma } from '#/db'
-import { auth } from '#/lib/auth'
 import { viewableCategoryIds } from '#/lib/permissions'
+import { requireSession } from '#/lib/require-session'
 
 export const Route = createFileRoute('/api/documents/list')({
 	server: {
@@ -13,7 +12,7 @@ export const Route = createFileRoute('/api/documents/list')({
 				const search = new URL(request.url).searchParams.get('search')
 				const page = parseInt(new URL(request.url).searchParams.get('page') ?? '1', 10)
 				const skip = (page - 1) * LIMIT_PER_PAGE
-				const session = await auth.api.getSession({ headers: getRequestHeaders() })
+				const session = await requireSession()
 
 				if (!session) {
 					return Response.json({ error: 'Unauthorized' }, { status: 401 })

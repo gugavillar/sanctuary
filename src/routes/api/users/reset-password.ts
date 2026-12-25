@@ -2,16 +2,17 @@ import { createFileRoute } from '@tanstack/react-router'
 import { getRequestHeaders } from '@tanstack/react-start/server'
 import { APIError } from 'better-auth/api'
 
-import { FIRST_PASSWORD } from '#/constants'
 import { prisma } from '#/db'
 import { auth } from '#/lib/auth'
+import { generateTemporaryPassword } from '#/lib/password'
+import { requireSession } from '#/lib/require-session'
 
 export const Route = createFileRoute('/api/users/reset-password')({
 	server: {
 		handlers: {
 			POST: async ({ request }) => {
 				const headers = getRequestHeaders()
-				const session = await auth.api.getSession({ headers })
+				const session = await requireSession()
 
 				if (session?.user.role !== 'ADMIN') {
 					return Response.json({ error: 'Forbidden' }, { status: 403 })
@@ -20,9 +21,10 @@ export const Route = createFileRoute('/api/users/reset-password')({
 				const body = await request.json()
 
 				try {
-					const response = await auth.api.setUserPassword({
+					const password = generateTemporaryPassword()
+					await auth.api.setUserPassword({
 						body: {
-							newPassword: FIRST_PASSWORD,
+							newPassword: password,
 							userId: body.userId,
 						},
 						headers,
@@ -37,7 +39,9 @@ export const Route = createFileRoute('/api/users/reset-password')({
 						},
 					})
 
-					return Response.json({ data: { status: response.status } }, { status: 200 })
+					await auth.api.revokeUserSessions({ body: { userId: body.userId }, headers })
+
+					return Response.json({ data: { password } }, { status: 200 })
 				} catch (error) {
 					if (error instanceof APIError && error.body?.code === 'YOU_ARE_NOT_ALLOWED_TO_SET_USERS_PASSWORD') {
 						return Response.json({ error: 'NOT_ALLOWED' }, { status: 403 })

@@ -1,14 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { getRequestHeaders } from '@tanstack/react-start/server'
 
 import { prisma } from '#/db'
-import { auth } from '#/lib/auth'
+import { requireSession } from '#/lib/require-session'
 
 export const Route = createFileRoute('/api/users/edit')({
 	server: {
 		handlers: {
 			POST: async ({ request }) => {
-				const session = await auth.api.getSession({ headers: getRequestHeaders() })
+				const session = await requireSession()
 
 				if (session?.user?.role !== 'ADMIN') {
 					return Response.json({ error: 'Forbidden' }, { status: 403 })

@@ -1,6 +1,6 @@
-import { FIRST_PASSWORD } from "#/constants"
 import { prisma } from "#/db"
 import { auth } from "#/lib/auth"
+import { generateTemporaryPassword } from "#/lib/password"
 
 const CATEGORIES = [
 	'Secretaria',
@@ -36,9 +36,12 @@ async function main() {
     const existingAdmin = await prisma.user.findUnique({ where: { email: 'admin@admin.com.br' } })
 
     if (!existingAdmin) {
-      const { user } = await auth.api.signUpEmail({
-        body: { email: 'admin@admin.com.br', name: 'Administrador', password: FIRST_PASSWORD },
+      const password = generateTemporaryPassword()
+      const { user } = await auth.api.createUser({
+        body: { email: 'admin@admin.com.br', name: 'Administrador', password },
       })
+
+      console.log(`Senha temporária do admin: ${password}`)
 
       if (!user?.id) throw new Error('Sign up failed')
 

@@ -1,17 +1,17 @@
 import { GetObjectCommand } from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { createFileRoute } from '@tanstack/react-router'
-import { getRequestHeaders } from '@tanstack/react-start/server'
 
 import { prisma } from '#/db'
-import { auth } from '#/lib/auth'
+import { viewableCategoryIds } from '#/lib/permissions'
+import { requireSession } from '#/lib/require-session'
 import { s3 } from '#/lib/s3'
 
 export const Route = createFileRoute('/api/documents/generate-url')({
 	server: {
 		handlers: {
 			GET: async ({ request }) => {
-				const session = await auth.api.getSession({ headers: getRequestHeaders() })
+				const session = await requireSession()
 
 				if (!session) {
 					return Response.json({ error: 'Unauthorized' }, { status: 401 })
@@ -33,6 +33,16 @@ export const Route = createFileRoute('/api/documents/generate-url')({
 
 					if (!data) {
 						return Response.json({ error: 'Not Found' }, { status: 404 })
+					}
+
+					const permissions = await prisma.categoryPermission.findMany({
+						select: { categoryId: true, level: true },
+						where: { userId: session.user.id },
+					})
+					const allowedCategoryIds = viewableCategoryIds(session.user, permissions)
+
+					if (allowedCategoryIds && !allowedCategoryIds.includes(data.categoryId)) {
+						return Response.json({ error: 'Forbidden' }, { status: 403 })
 					}
 
 					const command = new GetObjectCommand({
