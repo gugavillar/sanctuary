@@ -1,18 +1,17 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { getRequestHeaders } from '@tanstack/react-start/server'
 
 import { prisma } from '#/db'
 import { formatDateToSaveDatabase } from '#/formatters'
-import { auth } from '#/lib/auth'
 import { sendFile } from '#/lib/file'
 import { canAddToCategory } from '#/lib/permissions'
+import { requireSession } from '#/lib/require-session'
 import type { CreateDocumentParams } from '#/services/documents/usecase/createDocument'
 
 export const Route = createFileRoute('/api/documents/create')({
 	server: {
 		handlers: {
 			POST: async ({ request }) => {
-				const session = await auth.api.getSession({ headers: getRequestHeaders() })
+				const session = await requireSession()
 
 				if (!session) {
 					return Response.json({ error: 'Unauthorized' }, { status: 401 })

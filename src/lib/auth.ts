@@ -13,6 +13,7 @@ export const auth = betterAuth({
 	}),
 	emailAndPassword: {
 		autoSignIn: false,
+		disableSignUp: true,
 		enabled: true,
 	},
 	plugins: [

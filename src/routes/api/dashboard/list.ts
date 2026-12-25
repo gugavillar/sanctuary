@@ -1,11 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { getRequestHeaders } from '@tanstack/react-start/server'
 import { addMonths, format, parse, startOfMonth } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
 
 import { prisma } from '#/db'
-import { auth } from '#/lib/auth'
 import { viewableCategoryIds } from '#/lib/permissions'
+import { requireSession } from '#/lib/require-session'
 
 import { Prisma } from '../../../../prisma/generated/prisma/client'
 
@@ -14,7 +13,7 @@ export const Route = createFileRoute('/api/dashboard/list')({
 		handlers: {
 			GET: async () => {
 				const today = new Date()
-				const session = await auth.api.getSession({ headers: getRequestHeaders() })
+				const session = await requireSession()
 
 				if (!session) {
 					return Response.json({ error: 'Unauthorized' }, { status: 401 })

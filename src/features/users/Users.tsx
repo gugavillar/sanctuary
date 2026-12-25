@@ -40,8 +40,8 @@ export const Users = () => {
 					}
 					toast.error('Erro ao redefinir senha')
 				},
-				onSuccess: () => {
-					toast.success('Senha redefinida com sucesso')
+				onSuccess: (data) => {
+					toast.success(`Senha temporária: ${data.password}`, { autoClose: false, closeOnClick: false })
 				},
 			}
 		)

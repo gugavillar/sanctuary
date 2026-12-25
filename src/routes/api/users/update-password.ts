@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { getRequestHeaders } from '@tanstack/react-start/server'
 
-import { FIRST_PASSWORD } from '#/constants'
 import { prisma } from '#/db'
 import { auth } from '#/lib/auth'
 
@@ -21,7 +20,7 @@ export const Route = createFileRoute('/api/users/update-password')({
 				try {
 					const updatePassword = await auth.api.changePassword({
 						body: {
-							currentPassword: FIRST_PASSWORD,
+							currentPassword: body.currentPassword,
 							newPassword: body.newPassword,
 							revokeOtherSessions: true,
 						},
